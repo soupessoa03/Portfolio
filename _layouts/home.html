@@ -1,0 +1,24 @@
+---
+layout: default
+---
+<h1>{{ site.title }}</h1>
+<p>{{ site.description }}</p>
+{{ content }}
+{% assign projects = site.pages | where_exp: "p", "p.project_number" | sort: "project_number" %}
+<section class="card">
+  <h2>{{ site.goal }}</h2>
+  {% assign total = 0 %}{% assign done = 0 %}{% for p in projects %}{% for t in p.tasks %}{% assign total = total | plus: 1 %}{% if t.done %}{% assign done = done | plus: 1 %}{% endif %}{% endfor %}{% endfor %}
+  {% assign pct = 0 %}{% if total > 0 %}{% assign pct = done | times: 100 | divided_by: total %}{% endif %}
+  <div class="bar"><span style="width: {{ pct }}%"></span></div>
+  <p class="meta">Overall: {{ pct }}% ({{ done }}/{{ total }} milestones)</p>
+</section>
+<div class="grid">
+{% for p in projects %}
+  <article class="card">
+    <p class="meta">Project {{ p.project_number }}</p>
+    <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+    <p>{{ p.summary }}</p>
+    {% include progress.html tasks=p.tasks %}
+  </article>
+{% endfor %}
+</div>

@@ -1,0 +1,8 @@
+title: Aerospace Engineering Portfolio
+author: Your Name
+description: Propulsion, aerodynamics and thermal engineering projects.
+goal: "2027 Objective: complete and validate five aerospace engineering projects."
+markdown: kramdown
+exclude:
+  - README.md
+  - HOW_TO_USE.md
